@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@700&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffe5ec;
+  }
+
+  .container {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    max-width: 450px;
+    width: 90%;
+    z-index: 2;
+    transition: all 0.4s ease;
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+
+  p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+  }
+
+  input[type="password"] {
+    padding: 12px 20px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    text-align: center;
+    width: 75%;
+    margin-bottom: 15px;
+    color: #d63384;
+    font-weight: bold;
+  }
+
+  .btn {
+    padding: 12px 26px;
+    font-size: 1.05em;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  }
+
+  .btn-primary {
+    background-color: #ffffff;
+    color: #ff477e;
+  }
+
+  .btn-yes {
+    background-color: #2ec4b6;
+    color: white;
+  }
+
+  .btn-no {
+    background-color: #e63946;
+    color: white;
+  }
+
+  .btn-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .error {
+    color: #fff3b0;
+    font-size: 0.95em;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 4s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100px) scale(0.8); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-600px) scale(1.3); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+  <div class="card" id="step1">
+    <h1>Secret Entry ❤️</h1>
+    <p>Enter the special password to unlock</p>
+    <input type="password" id="passInput" placeholder="••••••">
+    <br>
+    <button class="btn btn-primary" onclick="checkPassword()">Unlock</button>
+    <div class="error" id="errorMsg">Wrong password! Try again 💔</div>
+  </div>
+
+  <div class="card" id="step2" style="display: none;">
+    <h1>i love you so much 🥰</h1>
+    <button class="btn btn-primary" onclick="goToStep3()">Next ➔</button>
+  </div>
+
+  <div class="card" id="step3" style="display: none;">
+    <h1>Do you love me? 💖</h1>
+    <div class="btn-group">
+      <button class="btn btn-yes" id="yesBtn1" onclick="handleYes1()">Yes</button>
+      <button class="btn btn-no" id="noBtn1" onclick="handleNo1()">No</button>
+    </div>
+  </div>
+
+  <div class="card" id="step4" style="display: none;">
+    <h1>i also love you jaan 😘</h1>
+    <button class="btn btn-primary" onclick="goToStep5()">Next ➔</button>
+  </div>
+
+  <div class="card" id="step5" style="display: none;">
+    <h1>Will you marry me? 💍</h1>
+    <div class="btn-group">
+      <button class="btn btn-yes" id="yesBtn2" onclick="handleYes2()">Yes</button>
+      <button class="btn btn-no" id="noBtn2" onclick="handleNo2()">No</button>
+    </div>
+  </div>
+
+  <div class="card" id="step6" style="display: none;">
+    <h1>i am ready to marry you ❤️💍🥂</h1>
+    <p>Forever & Always! ✨</p>
+  </div>
+</div>
+
+<script>
+  function checkPassword() {
+    const pass = document.getElementById('passInput').value;
+    if (pass === '112233') {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'block';
+      startHearts();
+    } else {
+      document.getElementById('errorMsg').style.display = 'block';
+    }
+  }
+
+  function goToStep3() {
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step3').style.display = 'block';
+  }
+
+  let yesSize1 = 1.1, noSize1 = 1.1, noPadding1 = 12;
+  function handleNo1() {
+    yesSize1 += 0.35;
+    noSize1 = Math.max(0.4, noSize1 - 0.15);
+    noPadding1 = Math.max(3, noPadding1 - 2);
+    document.getElementById('yesBtn1').style.fontSize = yesSize1 + 'em';
+    document.getElementById('yesBtn1').style.padding = (yesSize1 * 12) + 'px ' + (yesSize1 * 25) + 'px';
+    document.getElementById('noBtn1').style.fontSize = noSize1 + 'em';
+    document.getElementById('noBtn1').style.padding = noPadding1 + 'px ' + (noPadding1 * 2) + 'px';
+  }
+
+  function handleYes1() {
+    document.getElementById('step3').style.display = 'none';
+    document.getElementById('step4').style.display = 'block';
+  }
+
+  function goToStep5() {
+    document.getElementById('step4').style.display = 'none';
+    document.getElementById('step5').style.display = 'block';
+  }
+
+  let yesSize2 = 1.1, noSize2 = 1.1, noPadding2 = 12;
+  function handleNo2() {
+    yesSize2 += 0.35;
+    noSize2 = Math.max(0.4, noSize2 - 0.15);
+    noPadding2 = Math.max(3, noPadding2 - 2);
+    document.getElementById('yesBtn2').style.fontSize = yesSize2 + 'em';
+    document.getElementById('yesBtn2').style.padding = (yesSize2 * 12) + 'px ' + (yesSize2 * 25) + 'px';
+    document.getElementById('noBtn2').style.fontSize = noSize2 + 'em';
+    document.getElementById('noBtn2').style.padding = noPadding2 + 'px ' + (noPadding2 * 2) + 'px';
+  }
+
+  function handleYes2() {
+    document.getElementById('step5').style.display = 'none';
+    document.getElementById('step6').style.display = 'block';
+  }
+
+  function startHearts() {
+    const container = document.getElementById('mainContainer');
+    const emojis = ['❤️', '💖', '🥰', '💕', '🌹'];
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 90 + '%';
+      heart.style.bottom = '0px';
+      container.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 4000);
+    }, 400);
+  }
+</script>
+</body>
+</html>
